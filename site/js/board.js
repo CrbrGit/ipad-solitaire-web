@@ -147,9 +147,9 @@ export function createBoard(game, host) {
       const [tx, ty] = move[1] === "f" ? [columnX(3 + suitOf(moved[0])), size.y] : columnPlaces(move[1] - 1).at(-1) ?? [columnX(move[1] - 1), rowY()];
       return Math.max(0, size.w - Math.abs(x - tx)) * Math.max(0, size.h * 1.3 - Math.abs(y - ty));
     };
-    // Any foundation will do.
+    // Any foundation will do, and there it goes before the column below.
     const above = y < size.y + size.h * 0.7 && x > columnX(3) - size.w * 0.6 && from !== "ABCD"[suitOf(moved[0])];
-    const best = moves.map((m) => [covered(m) + (above && m[1] === "f" ? 1 : 0), m]).sort((a, b) => b[0] - a[0])[0];
+    const best = moves.map((m) => [covered(m) + (above && m[1] === "f" ? 1e6 : 0), m]).sort((a, b) => b[0] - a[0])[0];
     raise(moved);
     if (!(best && best[0] > 0 && make(best[1]))) draw();
   };
