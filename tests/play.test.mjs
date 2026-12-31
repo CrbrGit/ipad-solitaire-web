@@ -35,7 +35,7 @@ test("each move of a whole game by dragging, up to the congratulations", async (
   await shot("late");
   for (const move of rest) {
     if (await page.isVisible("#finish-game")) break;
-    if (move === "s") { const b = await page.locator("#stock").boundingBox(); await page.mouse.click(b.x + 40, b.y + 60); game.play("s"); continue; }
+    if (move === "s") { const b = await page.locator("#stock").boundingBox(); await page.mouse.click(b.x + 40, b.y + 60); game.play("s"); await page.waitForTimeout(240); continue; }
     const cards = game.table.taken(move), [x, y] = await corner(page, cards[0]);
     const target = await page.locator(move[1] === "f" ? "#base-0" : `#column-${move[1]}`).boundingBox(), on = move[1] === "f" ? null : game.table.columns[move[1] - 1].cards.at(-1);
     const place = on === null || on === undefined ? target : await page.locator(`.surface [data-card="${on}"]`).boundingBox();
@@ -73,7 +73,7 @@ test("following only the hints wins", async (t) => {
     const now = new Game(await saved(page)), { solve } = await import("../site/js/solver.js");
     game.plan ??= solve(now.table, 12_000);
     const move = game.plan.shift();
-    if (move === "s") { const b = await page.locator("#stock").boundingBox(); await page.mouse.click(b.x + 40, b.y + 60); continue; }
+    if (move === "s") { const b = await page.locator("#stock").boundingBox(); await page.mouse.click(b.x + 40, b.y + 60); await page.waitForTimeout(240); continue; }
     const [x, y] = await corner(page, now.table.taken(move)[0]), last = now.table.taken(move)[0], target = move[1] === "f" ? await page.locator("#base-0").boundingBox() : null, on = target ? null : now.table.columns[move[1] - 1].cards.at(-1);
     const place = target ?? await page.locator(on === undefined ? `#column-${move[1]}` : `.surface [data-card="${on}"]`).boundingBox();
     assert.ok(lit.includes(String(last)));
