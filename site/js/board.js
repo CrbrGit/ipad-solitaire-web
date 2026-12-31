@@ -57,7 +57,7 @@ export function createBoard(game, host) {
     table.waste.forEach((card, i) => show(card, [columnX(1) + Math.max(0, i - table.waste.length + fanned) * WASTE * size.w, size.y], i + 1, true, i === table.waste.length - 1, i < table.waste.length - fanned));
     table.done.forEach((count, suit) => { for (let rank = 0; rank < count; rank++) show(suit * 13 + rank, [columnX(3 + suit), size.y], rank + 1, true, rank === count - 1, rank < count - 1); });
     table.columns.forEach(({ hidden, cards: list }, i) => { const places = columnPlaces(i); list.forEach((card, n) => show(card, places[n], n + 1, n >= hidden, n >= hidden)); });
-    stock.classList.toggle("empty", !table.stock.length && !table.waste.length);
+    stock.classList.toggle("spent", !table.stock.length && !table.waste.length);
     stock.setAttribute("aria-label", table.stock.length || table.waste.length ? t("Stock") : t("Out of Cards"));
     finish.hidden = busy || !table.ending();
   }

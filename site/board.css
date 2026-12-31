@@ -1,7 +1,7 @@
 .surface { position: absolute; inset: 0; touch-action: none; }
 .slot, .pc { position: absolute; left: 0; top: 0; width: var(--w); height: calc(var(--w) * 1.4); border-radius: calc(var(--w) * .08); }
 .slot { border: 2px solid rgb(255 255 255 / .35); background: rgb(0 0 0 / .09); display: grid; place-items: center; color: rgb(255 255 255 / .7); font-size: calc(var(--w) * .5); } .light .slot { border-color: rgb(0 0 0 / .2); color: rgb(0 0 0 / .4); }
-.slot img { width: 50%; opacity: .22; } .stock.empty span { opacity: .3; }
+.slot img { width: 50%; opacity: .22; } .stock.spent span { opacity: .3; }
 .pc { --radius: calc(var(--w) * .08); transition: transform .2s ease-out; cursor: pointer; }
 .pc.moving { z-index: 200 !important; } .pc.dragged, .still .pc { transition: none; }
 .front, .back { position: absolute; inset: 0; border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .28), 0 1px 4px rgb(0 0 0 / .3); }

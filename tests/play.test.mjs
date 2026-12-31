@@ -51,6 +51,8 @@ test("each move of a whole game by dragging, up to the congratulations", async (
   if (!game.isWon) await page.click("#finish-game");
   await page.waitForSelector(".finish");
   await shot("won");
+  const heights = await page.$$eval(".slot", (all) => all.map((e) => Math.round(e.getBoundingClientRect().height)));
+  assert.equal(new Set(heights).size, 1, `all places are of one size: ${heights}`);
   const [result] = await stored(page, "solitaire-results");
   assert.equal(result.won, true);
   assert.equal(await saved(page), undefined);
