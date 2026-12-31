@@ -1,0 +1,35 @@
+name: Test
+
+on:
+  push:
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [rules play, app]
+    timeout-minutes: 10
+    env:
+      MEMORY: 5g
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/test.sh prepare
+      - run: scripts/test.sh ${{ matrix.suite }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: shots ${{ matrix.suite }}
+          path: shots
+          if-no-files-found: ignore
+          retention-days: 7

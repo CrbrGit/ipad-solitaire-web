@@ -1,0 +1,18 @@
+.surface { position: absolute; inset: 0; touch-action: none; }
+.slot, .pc { position: absolute; left: 0; top: 0; width: var(--w); height: calc(var(--w) * 1.4); border-radius: calc(var(--w) * .08); }
+.slot { border: 2px solid rgb(255 255 255 / .35); background: rgb(0 0 0 / .09); display: grid; place-items: center; color: rgb(255 255 255 / .7); font-size: calc(var(--w) * .5); } .light .slot { border-color: rgb(0 0 0 / .2); color: rgb(0 0 0 / .4); }
+.slot img { width: 50%; opacity: .22; } .stock.empty span { opacity: .3; }
+.pc { --radius: calc(var(--w) * .08); transition: transform .2s ease-out; cursor: pointer; }
+.pc.moving { z-index: 200 !important; } .pc.dragged, .still .pc { transition: none; }
+.front, .back { position: absolute; inset: 0; border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .28), 0 1px 4px rgb(0 0 0 / .3); }
+.front { background: #fff; } .back { visibility: hidden; } .back img { display: block; width: 100%; height: 100%; } .down .back { visibility: visible; } .down .front { visibility: hidden; }
+.dragged .front { box-shadow: 0 0 0 1px rgb(0 0 0 / .28), 0 12px 26px rgb(0 0 0 / .45); }
+.corner { position: absolute; left: 5%; right: 6%; top: 1.5%; display: flex; justify-content: space-between; align-items: center; height: calc(var(--w) * .4); } .corner b { font: 800 calc(var(--w) * .4)/1 ui-rounded, system-ui, sans-serif; letter-spacing: -.04em; } .corner img { width: 30%; }
+.red { color: #cf1f2e; } .black { color: #1b1f27; }
+.center { position: absolute; left: 0; right: 0; bottom: 8%; display: grid; place-items: center; } .center img { width: 58%; } .court { position: absolute; left: 5%; right: 5%; bottom: 0; } .court img { display: block; width: 100%; }
+.hinted { animation: hinted 1.05s 2; } .hinted .front, .hinted .back { box-shadow: 0 0 0 calc(var(--w) * .045) #ffc400, 0 0 26px #ffc400; } .slot.hinted { box-shadow: 0 0 0 calc(var(--w) * .045) #ffc400; } @keyframes hinted { 50% { filter: brightness(1.08); translate: 0 -5px; } }
+.start { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; } .start .segments { flex: 1 1 340px; }
+.fan { position: relative; width: 210px; height: 126px; flex: none; --w: 90px; } .fan .pc { transition: none; } .fan .pc:nth-child(1) { transform: rotate(-9deg); } .fan .pc:nth-child(2) { left: 55px; } .fan .pc:nth-child(3) { left: 110px; transform: rotate(9deg); }
+.day-done { display: inline-flex; gap: 6px; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .pc { transition: none; } .hinted { animation: none; } }
+@media (max-width: 700px) { .fan { display: none; } }
