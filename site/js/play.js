@@ -1,7 +1,7 @@
 // The screen of a game: the buttons above, the clock, the menu and the congratulations. The game itself is in board.js.
 import { createBoard } from "./board.js";
 import { celebrate, nextShow, SHOWS } from "./celebrate.js";
-import { settings, TABLES } from "./settings.js";
+import { calm, settings, TABLES } from "./settings.js";
 import { optionToggles, tableChoice } from "./settings-page.js";
 import { play, prepareSounds } from "./sounds.js";
 import { store } from "./store.js";
