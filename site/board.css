@@ -5,7 +5,7 @@
 .pc { --radius: calc(var(--w) * .08); transition: transform .2s ease-out; cursor: pointer; }
 .pc.moving { z-index: 200 !important; } .pc.dragged, .still .pc { transition: none; }
 .front, .back { position: absolute; inset: 0; border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .28), 0 1px 4px rgb(0 0 0 / .3); }
-.front { background: #fff; } .back { visibility: hidden; } .back img { display: block; width: 100%; height: 100%; } .down .back { visibility: visible; } .down .front { visibility: hidden; }
+.covered:not(.moving) > * { box-shadow: none; } .front { background: #fff; } .back { visibility: hidden; } .back img { display: block; width: 100%; height: 100%; } .down .back { visibility: visible; } .down .front { visibility: hidden; }
 .dragged .front { box-shadow: 0 0 0 1px rgb(0 0 0 / .28), 0 12px 26px rgb(0 0 0 / .45); }
 .corner { position: absolute; left: 5%; right: 6%; top: 1.5%; display: flex; justify-content: space-between; align-items: center; height: calc(var(--w) * .4); } .corner b { font: 800 calc(var(--w) * .4)/1 ui-rounded, system-ui, sans-serif; letter-spacing: -.04em; } .corner img { width: 30%; }
 .red { color: #cf1f2e; } .black { color: #1b1f27; }

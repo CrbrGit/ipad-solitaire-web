@@ -7,7 +7,7 @@ const list = (name, check) => {
   let text = null;
   try { text = localStorage.getItem(`${APP}-${name}`); } catch { /* No storage here. */ }
   if (!text) return [];
-  try { return check(JSON.parse(text)); } catch (error) {
+  try { const content = JSON.parse(text); if (!Array.isArray(content)) throw new Error("Not a list"); return check(content); } catch (error) {
     console.error(error);
     // Kept aside instead of overwritten.
     try { localStorage.setItem(`${APP}-${name}-damaged`, text); } catch { /* Then it is lost. */ }

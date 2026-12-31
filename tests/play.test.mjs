@@ -6,7 +6,7 @@ import { stored, visit } from "./browser.mjs";
 import { played } from "./samples.mjs";
 
 const saved = async (page) => (await stored(page, "solitaire-games"))?.[0];
-const open = async (page) => { await page.click("#continue"); await page.waitForSelector(".pc"); await page.waitForTimeout(200); };
+const open = async (page) => { await page.click("#continue"); await page.waitForSelector(".surface .pc"); await page.waitForTimeout(200); };
 const kept = (game) => ({ "solitaire-games": [{ ...game.record(), updatedAt: 1 }] });
 /** The upper left corner of a card, which is what stays in view. */
 const corner = async (page, card) => { const b = await page.locator(`.surface [data-card="${card}"]`).boundingBox(); return [b.x + b.width / 2, b.y + b.height * 0.1]; };
@@ -129,7 +129,7 @@ test("the deal of the day, upright, dark, French, turning three", async (t) => {
   await page.waitForSelector("#stock");
   const b = await page.locator("#stock").boundingBox();
   await page.mouse.click(b.x + 40, b.y + 60);
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(700);
   await shot("daily-upright-fr");
   const game = await saved(page);
   assert.deepEqual([game.draw, game.moves, Number.isInteger(game.day)], [3, "s", true]);

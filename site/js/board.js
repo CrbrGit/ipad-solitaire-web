@@ -42,18 +42,20 @@ export function createBoard(game, host) {
 
   function draw() {
     const { table } = game, z = (e, n) => { e.style.zIndex = n; };
-    const show = (card, [x, y], level, open, playable) => {
+    const show = (card, [x, y], level, open, playable, covered = false) => {
       const e = cards[card];
       put(e, x, y);
       z(e, level);
       e.classList.toggle("down", !open);
+      // Many shadows on top of each other would make a black edge.
+      e.classList.toggle("covered", covered);
       e.classList.toggle("playable", playable);
       if (playable) { e.setAttribute("role", "button"); e.setAttribute("aria-label", nameOf(card)); e.removeAttribute("aria-hidden"); } else { e.removeAttribute("role"); e.setAttribute("aria-hidden", "true"); }
     };
-    table.stock.forEach((card, i) => show(card, [columnX(0), size.y], i + 1, false, false));
+    table.stock.forEach((card, i) => show(card, [columnX(0), size.y], i + 1, false, false, i < table.stock.length - 1));
     const fanned = table.draw === 3 ? Math.min(3, table.waste.length) : 1;
-    table.waste.forEach((card, i) => show(card, [columnX(1) + Math.max(0, i - table.waste.length + fanned) * WASTE * size.w, size.y], i + 1, true, i === table.waste.length - 1));
-    table.done.forEach((count, suit) => { for (let rank = 0; rank < count; rank++) show(suit * 13 + rank, [columnX(3 + suit), size.y], rank + 1, true, rank === count - 1); });
+    table.waste.forEach((card, i) => show(card, [columnX(1) + Math.max(0, i - table.waste.length + fanned) * WASTE * size.w, size.y], i + 1, true, i === table.waste.length - 1, i < table.waste.length - fanned));
+    table.done.forEach((count, suit) => { for (let rank = 0; rank < count; rank++) show(suit * 13 + rank, [columnX(3 + suit), size.y], rank + 1, true, rank === count - 1, rank < count - 1); });
     table.columns.forEach(({ hidden, cards: list }, i) => { const places = columnPlaces(i); list.forEach((card, n) => show(card, places[n], n + 1, n >= hidden, n >= hidden)); });
     stock.classList.toggle("empty", !table.stock.length && !table.waste.length);
     stock.setAttribute("aria-label", table.stock.length || table.waste.length ? t("Stock") : t("Out of Cards"));
@@ -113,8 +115,9 @@ export function createBoard(game, host) {
 
   host.on(surface, "pointerdown", (e) => {
     if (busy || drag || host.over) return;
-    const slot = e.target.closest(".stock"), touched = e.target.closest(".pc"), card = touched ? Number(touched.dataset.card) : null;
-    if (slot || (card !== null && game.table.stock.includes(card))) { if (!make("s")) refuse(stock); return; }
+    const touched = e.target.closest(".pc"), card = touched ? Number(touched.dataset.card) : null, place = stock.getBoundingClientRect();
+    // By its place: a card may still be flying off it.
+    if (e.clientX >= place.left && e.clientX <= place.right && e.clientY >= place.top && e.clientY <= place.bottom) { if (!make("s")) refuse(stock); return; }
     const source = card === null ? null : origin(card);
     if (!source) return;
     surface.setPointerCapture(e.pointerId);
