@@ -1,5 +1,7 @@
 # Solitaire for the web
 
+**Play it: https://crbrgit.github.io/ipad-solitaire-web/**
+
 Klondike, the classic solitaire, as a web app for the iPad, usable offline from the Home Screen. Every deal can be won, turning one card or three. A deal of the day, tap or drag, undo without limit, and hints that really lead to the end: a small solver looks for a way to win, and says so when there is none any more. English and French. No ads, no purchases, no tracking.
 
 No server code, no build step, no libraries. The app only connects to the server it comes from. The [iPad app](https://github.com/CrbrGit/ipad-solitaire) follows the same rules and reads the same backup files. Sisters: [2048](https://github.com/CrbrGit/ipad-2048-web), [mahjong](https://github.com/CrbrGit/ipad-mahjong-web), [word search](https://github.com/CrbrGit/ipad-wordsearch-web), [jigsaw](https://github.com/CrbrGit/ipad-jigsaw-web) and [colouring](https://github.com/CrbrGit/ipad-coloring-web).
@@ -8,6 +10,8 @@ No server code, no build step, no libraries. The app only connects to the server
 |---|---|
 
 ## Publish
+
+Every push to `main` that passes the tests is published on GitHub Pages. For a server of your own:
 
 Copy the contents of `site/` to any folder of a web server with **HTTPS and a certificate the iPad trusts**, and correct types for `.js`, `.svg` and `.webmanifest` files.
 
