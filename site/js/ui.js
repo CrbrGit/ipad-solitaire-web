@@ -24,7 +24,8 @@ export function icon(name) {
 export function el(tag, properties = {}, ...children) {
   const element = document.createElement(tag);
   for (const [key, value] of Object.entries(properties)) {
-    if (value === undefined || value === null || value === false) continue;
+    // Pictures can be dragged by default, so there `false` has to be said.
+    if (value === undefined || value === null || (value === false && key !== "draggable")) continue;
     if (key.startsWith("on")) element.addEventListener(key.slice(2), value);
     else if (key === "class") element.className = value;
     else if (key.startsWith("aria-") || key.startsWith("data-") || key === "role" || key === "for") element.setAttribute(key, value);
