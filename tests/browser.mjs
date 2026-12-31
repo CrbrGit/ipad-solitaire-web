@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 // Opens the real pages in WebKit, Safari's engine, on a screen like an iPad Air 3. Needs Playwright.
 import { createReadStream, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -28,9 +29,9 @@ async function serve() {
 }
 
 /** `data` is what the app finds stored, by name. */
-export async function visit(t, { language = "en-GB", query = "", size = { width: 1112, height: 834 }, dark = false, data = {} } = {}) {
+export async function visit(t, { language = "en-GB", query = "", size = { width: 1112, height: 834 }, dark = false, reduced = false, data = {} } = {}) {
   const server = await serve();
-  const context = await browser.newContext({ viewport: size, deviceScaleFactor: 2, hasTouch: true, locale: language, colorScheme: dark ? "dark" : "light", acceptDownloads: true });
+  const context = await browser.newContext({ viewport: size, deviceScaleFactor: 2, hasTouch: true, locale: language, colorScheme: dark ? "dark" : "light", reducedMotion: reduced ? "reduce" : "no-preference", acceptDownloads: true });
   const page = await context.newPage(), problems = [], elsewhere = [];
   page.setDefaultTimeout(15_000);
   page.on("pageerror", (e) => problems.push(String(e)));
@@ -52,6 +53,18 @@ export async function visit(t, { language = "en-GB", query = "", size = { width:
 }
 
 export const version = () => readFileSync(join(site, "sw.js"), "utf8").match(/VERSION = "(\w+)"/)[1];
+/** The properties that are being animated right after `act`, a function for the page with its argument. */
+export const moving = (page, act, value) => page.evaluate(`(${act})(${JSON.stringify(value)}); [...new Set(document.getAnimations().map((a) => a.transitionProperty ?? a.animationName))]`);
+/** The show at the end is there, over the whole screen, and moves. */
+export async function showMoves(page) {
+  await page.waitForSelector("canvas.show");
+  const look = () => page.$eval("canvas.show", (c) => c.toDataURL());
+  assert.deepEqual(await page.$eval("canvas.show", (c) => { const b = c.getBoundingClientRect(); return [b.x, b.y, b.width, b.height]; }), [0, 0, page.viewportSize().width, page.viewportSize().height]);
+  await page.waitForTimeout(500);
+  const before = await look();
+  await page.waitForTimeout(300);
+  assert.notEqual(await look(), before);
+}
 /** What the app has stored under this name. */
 export const stored = (page, name) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), name);
 export const goneOutside = async (page, width) => page.evaluate((w) => document.documentElement.scrollWidth > w, width);

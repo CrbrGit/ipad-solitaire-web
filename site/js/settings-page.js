@@ -5,7 +5,7 @@ import { store } from "./store.js";
 import { k, t } from "./texts.js";
 import { button, choices, confirmed, el, inform, sheet, shareFile, toggle } from "./ui.js";
 
-const SHARED = [["sounds", k("Sounds")], ["showTimer", k("Show Timer")]];
+const SHARED = [["sounds", k("Sounds")], ["animations", k("Animations")], ["showTimer", k("Show Timer")]];
 /** A switch for each option, on the settings page and in the menu of a game. */
 export const optionToggles = (onchange = () => {}) => [...SHARED, ...OPTIONS].map(([key, label, detail]) =>
   toggle(t(label), detail && t(detail), settings[key], (on) => { change({ [key]: on }); onchange(key); }, { "data-option": key }));

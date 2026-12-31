@@ -6,6 +6,7 @@ const fr = {
   "A backup holds your games in progress, your results and your settings.": "Une sauvegarde contient vos parties en cours, vos résultats et vos réglages.",
   "A new version is ready.": "Une nouvelle version est prête.",
   "Add this backup to what is on this device?": "Ajouter cette sauvegarde à ce qui se trouve sur cet appareil ?",
+  "Animations": "Animations",
   "Back": "Retour",
   "Background": "Fond",
   "Backup": "Sauvegarde",

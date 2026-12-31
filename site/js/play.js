@@ -12,7 +12,6 @@ const root = document.getElementById("game"), app = document.getElementById("app
 const PRAISE = [k("Congratulations!"), k("Bravo!"), k("You did it!"), k("Brilliant!"), k("What a game!"), k("Magnificent!"), k("Beautifully done!")];
 export const BAR = 66;
 const isLight = (colour) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16)); return r * 0.3 + g * 0.59 + b * 0.11 > 150; };
-export const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 function dress() {
   const [, colour] = TABLES[settings.table];
@@ -87,7 +86,7 @@ function screen(game, resolve) {
     if (keep) store.save(game); else store.finish(game);
     play("finish");
     const show = nextShow();
-    if (!calm.matches) {
+    if (!calm()) {
       const canvas = el("canvas", { class: "show" });
       root.append(canvas);
       celebrate(canvas, show);

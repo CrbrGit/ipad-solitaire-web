@@ -63,7 +63,7 @@ progress::-webkit-progress-bar { background: rgb(0 0 0 / .5); } progress::-webki
 .menu { position: absolute; z-index: 600; top: calc(66px + env(safe-area-inset-top)); right: 14px; display: grid; gap: 8px; width: 340px; padding: 14px; border-radius: 24px; color: var(--text); background: var(--card); box-shadow: 0 12px 40px rgb(0 0 0 / .45); } .menu .toggle { padding: 0 6px; } .menu .swatches { padding: 6px 0; gap: 0; flex-wrap: nowrap; justify-content: space-between; } .menu .swatches button { width: 42px; min-height: 42px; } .menu .swatches i { height: 32px; }
 .floating { position: absolute; z-index: 400; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); translate: -50% 0; min-height: 54px; padding: 0 30px; border-radius: 27px; font-size: 1.15rem; box-shadow: 0 6px 24px rgb(0 0 0 / .4); }
 .shake { animation: shake .3s; } @keyframes shake { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
-@media (prefers-reduced-motion: reduce) { .shake { animation: none; outline: 3px solid #ff9500; } }
+.calm .shake { animation: none; outline: 3px solid #ff9500; }
 @media (max-width: 700px) { .tabs span { display: none; } .bar > div, .status { gap: 6px; } .pill { padding: 0 11px; font-size: .9rem; } }
 
 dialog { height: fit-content; border: 0; color: var(--text); background: var(--back); border-radius: 28px; padding: 20px 24px 24px; box-shadow: 0 20px 60px rgb(0 0 0 / .4); }
@@ -79,4 +79,4 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
 .praise { display: grid; gap: 2px; max-width: 400px; } .praise .best { justify-content: start; } .finish .figures { gap: 20px; flex-wrap: nowrap; } .finish .row { flex-wrap: nowrap; }
 .finish h2 { font-size: 1.6rem; line-height: 1.15; font-weight: 800; font-family: ui-rounded, system-ui, sans-serif; } .symbol { font-size: 3.4rem; line-height: 1; } .detail { font-size: 1rem; } .finish .figure { justify-items: center; }
 @media (prefers-color-scheme: dark) { dialog { --back: #1c1c1e; --card: #2c2c2e; } }
-@media (prefers-reduced-motion: no-preference) { .finish { animation: rise .45s ease-out; } .symbol { animation: pop .9s .25s cubic-bezier(.3, 1.9, .5, 1) backwards; } @keyframes pop { from { transform: scale(.1) rotate(-40deg); } } @keyframes rise { from { opacity: 0; translate: 0 40px; } } }
+.finish { animation: rise .45s ease-out; } .symbol { animation: pop .9s .25s cubic-bezier(.3, 1.9, .5, 1) backwards; } .calm .finish, .calm .symbol { animation: none; } @keyframes pop { from { transform: scale(.1) rotate(-40deg); } } @keyframes rise { from { opacity: 0; translate: 0 40px; } }

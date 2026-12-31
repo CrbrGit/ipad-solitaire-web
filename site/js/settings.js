@@ -20,7 +20,12 @@ function read() {
 }
 
 export const settings = read();
+/** Whether the player switched animations off. What the device asks for does not count: without them the games are hard to follow. */
+export const calm = () => !settings.animations;
+const dress = () => globalThis.document?.documentElement.classList.toggle("calm", calm());
+dress();
 export function change(values) {
   Object.assign(settings, cleaned({ ...settings, ...values }));
+  dress();
   try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* Kept until the app is closed. */ }
 }

@@ -1,7 +1,6 @@
 // The table on the screen: cards that can be tapped or dragged.
 import { isRed, rankOf, suitOf } from "./game.js";
-import { calm } from "./play.js";
-import { settings } from "./settings.js";
+import { calm, settings } from "./settings.js";
 import { solve } from "./solver.js";
 import { play } from "./sounds.js";
 import { k, percent, t } from "./texts.js";
@@ -79,7 +78,7 @@ export function createBoard(game, host) {
     play("snap");
     host.changed();
     draw();
-    if (game.isWon) setTimeout(won, calm.matches ? 0 : 350);
+    if (game.isWon) setTimeout(won, calm() ? 0 : 350);
     return true;
   }
   const won = () => host.complete({ detail: t("You won in %lld moves.", game.moves.length), figures: [[String(game.moves.length), t("Moves")]], buttons: game.day === null ? [[t("New Game"), "again"]] : [] });
@@ -90,7 +89,7 @@ export function createBoard(game, host) {
     for (const move of moves) {
       if (host.over) return;
       make(move);
-      await new Promise((resolve) => { setTimeout(resolve, calm.matches ? 0 : PAUSE); });
+      await new Promise((resolve) => { setTimeout(resolve, calm() ? 0 : PAUSE); });
     }
     busy = false;
   }

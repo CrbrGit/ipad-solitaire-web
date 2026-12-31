@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DEALS } from "../site/js/deals.js";
 import { Game } from "../site/js/game.js";
-import { stored, visit } from "./browser.mjs";
+import { moving, showMoves, stored, visit } from "./browser.mjs";
 import { played } from "./samples.mjs";
 
 const saved = async (page) => (await stored(page, "solitaire-games"))?.[0];
@@ -12,7 +12,7 @@ const kept = (game) => ({ "solitaire-games": [{ ...game.record(), updatedAt: 1 }
 const corner = async (page, card) => { const b = await page.locator(`.surface [data-card="${card}"]`).boundingBox(); return [b.x + b.width / 2, b.y + b.height * 0.1]; };
 
 test("a new game: the stock, tapping, dragging, undoing", async (t) => {
-  const { page, shot, problems } = await visit(t);
+  const { page, shot, problems } = await visit(t, { reduced: true });
   await shot("play");
   await page.click("#start");
   await page.waitForSelector("#stock");
@@ -22,7 +22,8 @@ test("a new game: the stock, tapping, dragging, undoing", async (t) => {
   await page.mouse.click(b.x + 40, b.y + 60);
   await page.mouse.click(b.x + 40, b.y + 60);
   assert.equal((await saved(page)).moves, "s s");
-  await page.click("#undo");
+  await page.waitForTimeout(400);
+  assert.ok((await moving(page, () => document.querySelector("#undo").click())).includes("transform"), "the card is seen moving");
   assert.equal((await saved(page)).moves, "s");
   await page.click("#back");
   assert.deepEqual(problems, []);
@@ -30,7 +31,7 @@ test("a new game: the stock, tapping, dragging, undoing", async (t) => {
 
 test("each move of a whole game by dragging, up to the congratulations", async (t) => {
   const { game, rest } = played({ left: 26 });
-  const { page, shot, problems } = await visit(t, { query: "?show=stars", data: kept(game) });
+  const { page, shot, problems } = await visit(t, { query: "?show=stars", reduced: true, data: kept(game) });
   await open(page);
   await shot("late");
   for (const move of rest) {
@@ -49,6 +50,7 @@ test("each move of a whole game by dragging, up to the congratulations", async (
     await page.waitForTimeout(240);
   }
   if (!game.isWon) await page.click("#finish-game");
+  await showMoves(page);
   await page.waitForSelector(".finish");
   await shot("won");
   const heights = await page.$$eval(".slot", (all) => all.map((e) => Math.round(e.getBoundingClientRect().height)));
